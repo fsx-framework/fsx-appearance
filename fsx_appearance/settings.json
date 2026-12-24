@@ -1,0 +1,69 @@
+{
+  "label": "Appearance",
+  "groups": [
+    {
+      "label": "Shops",
+      "settings": [
+        {"key": "store.blips", "type": "boolean", "default": true, "label": "Shops on the map"},
+        {"key": "store.key", "type": "text", "default": "E", "max": 16, "label": "Key"},
+        {"key": "prices.enabled", "type": "boolean", "default": true, "label": "Shops cost money"},
+        {"key": "leave.distance", "type": "number", "default": 5, "min": 0, "max": 50, "step": 0.5, "unit": "m", "label": "Close a menu this far away"}
+      ]
+    },
+    {
+      "label": "Creation",
+      "settings": [
+        {"key": "creation.clothes", "type": "boolean", "default": true, "label": "New characters pick every piece"}
+      ]
+    },
+    {
+      "label": "Clothes",
+      "settings": [
+        {"key": "fit.enabled", "type": "boolean", "default": true, "label": "Arms follow the top"},
+        {"key": "colours.all", "type": "boolean", "default": false, "label": "Also colours that need a texture pack"},
+        {"key": "numbers.game", "type": "boolean", "default": false, "label": "Numbers of the game on the clothes"},
+        {"key": "pictures.enabled", "type": "boolean", "default": true, "label": "Pictures of the clothes"},
+        {"key": "pictures.address", "type": "text", "default": "", "max": 200, "label": "Address of the pictures"}
+      ]
+    },
+    {
+      "label": "Outfits",
+      "settings": [
+        {"key": "outfits.max", "type": "number", "default": 30, "min": 0, "max": 60, "step": 1, "integer": true, "label": "Outfits of a character"},
+        {"key": "outfits.share", "type": "boolean", "default": true, "label": "Hand outfits to players nearby"},
+        {"key": "outfits.hair", "type": "boolean", "default": false, "label": "Outfits keep hair and make-up"},
+        {"key": "uniform.duty", "type": "boolean", "default": true, "label": "Work outfits only on duty"}
+      ]
+    },
+    {
+      "label": "Clothing wheel",
+      "settings": [
+        {"key": "wheel.enabled", "type": "boolean", "default": true, "label": "Clothing wheel"},
+        {"key": "wheel.key", "type": "text", "default": "Y", "max": 16, "label": "Key"},
+        {"key": "wheel.mode", "type": "select", "default": "hold", "options": [{"value": "hold", "label": "Hold the key"}, {"value": "press", "label": "Press the key"}], "player": true, "label": "Clothing wheel opens"},
+        {"key": "wheel.place", "type": "select", "default": "right", "options": [{"value": "left", "label": "Left"}, {"value": "centre", "label": "Middle"}, {"value": "right", "label": "Right"}], "player": true, "label": "Place of the clothing wheel"},
+        {"key": "wheel.size", "type": "number", "default": 100, "min": 70, "max": 140, "step": 5, "integer": true, "unit": "%", "player": true, "label": "Size of the clothing wheel"},
+        {"key": "wheel.vehicle", "type": "boolean", "default": true, "label": "Also in a vehicle"},
+        {"key": "wheel.moves", "type": "boolean", "default": true, "label": "The character moves for it"},
+        {"key": "wheel.stay", "type": "boolean", "default": false, "label": "Hats and glasses stay on when hit"}
+      ]
+    },
+    {
+      "label": "Screen",
+      "settings": [
+        {"key": "screen.size", "type": "number", "default": 100, "min": 80, "max": 130, "step": 5, "integer": true, "unit": "%", "player": true, "label": "Size"},
+        {"key": "screen.opacity", "type": "number", "default": 92, "min": 30, "max": 100, "step": 2, "integer": true, "unit": "%", "player": true, "label": "Panel darkness"},
+        {"key": "screen.accent", "type": "colour", "default": "", "auto": true, "player": true, "label": "Colour"},
+        {"key": "screen.side", "type": "select", "default": "left", "options": [{"value": "left", "label": "Left"}, {"value": "right", "label": "Right"}], "player": true, "label": "Side"},
+        {"key": "screen.motion", "type": "boolean", "default": true, "player": true, "label": "Camera motion"}
+      ]
+    },
+    {
+      "label": "Sound",
+      "settings": [
+        {"key": "sound.enabled", "type": "boolean", "default": true, "player": true, "label": "Sounds"},
+        {"key": "sound.volume", "type": "number", "default": 30, "min": 0, "max": 100, "step": 5, "integer": true, "unit": "%", "player": true, "label": "Volume"}
+      ]
+    }
+  ]
+}

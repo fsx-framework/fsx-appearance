@@ -1,0 +1,95 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The clothing wheel, beside the character. The game stays in view and the
+   player can walk on. */
+
+.wheel { position: fixed; inset: 0; --wheel: var(--wheel-size, 1); }
+.wheel[hidden] { display: none; }
+
+.disc {
+  position: absolute;
+  top: 50%;
+  left: 72%;
+  width: calc(36rem * var(--wheel));
+  height: calc(36rem * var(--wheel));
+  margin: calc(-18rem * var(--wheel)) 0 0 calc(-18rem * var(--wheel));
+}
+
+[data-wheel="left"] .disc { left: 28%; }
+[data-wheel="centre"] .disc { left: 50%; }
+
+.ring { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* A piece: a see-through part with a darker edge. */
+.slice > path { fill: rgb(36 41 51 / 0.82); }
+.slice > .edge { fill: rgb(14 17 22 / 0.85); }
+.slice[data-state="none"] > path { fill: rgb(36 41 51 / 0.6); }
+.slice[data-state="none"] .art { opacity: 0.3; }
+.slice[data-state="locked"] .art { opacity: 0.55; }
+.slice[data-state="off"] > path { fill: var(--fsx-color-accent); fill-opacity: 0.62; }
+.slice[data-state="off"] > .edge { fill-opacity: 0.95; }
+.slice[data-state="off"] .art { opacity: 0.75; }
+.slice.over > path { fill: rgb(92 101 118 / 0.94); }
+.slice.over > .edge { fill: var(--fsx-white); }
+.slice[data-state="off"].over > path { fill: var(--fsx-color-accent); fill-opacity: 0.85; }
+.slice[data-state="off"].over > .edge { fill: var(--fsx-white); fill-opacity: 1; }
+.slice[data-state="none"].over > path, .slice[data-state="locked"].over > path { fill: rgb(60 66 78 / 0.8); }
+.waiting .slice.over > .edge { fill: var(--fsx-gray-300); }
+
+/* The drawings. */
+.art path { stroke: #0c0e12; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.art .mid { fill: #8f9299; }
+.art .light { fill: #bcbfc5; }
+.art .dark { fill: #5b5e66; }
+.art .deep { fill: #1d2026; }
+.art .line, .art .shine, .art .chain, .art .chain-back, .art .ring, .art .ring-back { fill: none; }
+.art .shine { stroke: rgb(255 255 255 / 0.75); stroke-width: 1.6; }
+.art .chain-back { stroke-width: 6; }
+.art .chain { stroke: #bcbfc5; stroke-width: 2.6; stroke-dasharray: 2.6 3; }
+.art .ring-back { stroke-width: 7; }
+.art .ring { stroke: #8f9299; stroke-width: 3.2; }
+
+/* The round buttons: worn another way, at the rim, and two in the middle. */
+.rim { visibility: hidden; }
+.rim.there { visibility: visible; }
+.rim > circle { fill: rgb(33 38 47 / 0.8); stroke: rgb(14 17 22 / 0.9); stroke-width: 2.5; }
+.rim svg { color: var(--fsx-gray-200); }
+.rim.turned > circle { fill: var(--fsx-color-accent); }
+.rim.turned svg { color: var(--fsx-color-on-accent); }
+.rim.over > circle { fill: rgb(104 113 130 / 0.95); stroke: var(--fsx-white); }
+.rim.turned.over > circle { fill: var(--fsx-color-accent); }
+.rim.over svg { color: var(--fsx-white); }
+
+/* The middle stays open: the name above, the buttons in it. */
+.hub {
+  position: absolute;
+  inset: 28.4%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(14 17 22 / 0.55) 40%, rgb(14 17 22 / 0.35) 70%);
+  text-align: center;
+}
+
+.hub-text { position: absolute; top: 13%; left: 12%; right: 12%; }
+.hub .title, .does { text-shadow: 0 0 0.25rem rgb(0 0 0 / 0.9), 0 0.0625rem 0.125rem rgb(0 0 0 / 0.9); }
+.hub .title { font-size: calc(1.25rem * var(--wheel)); font-weight: 700; line-height: 1.1; }
+.does { margin: 0.125rem 0 0; color: var(--fsx-white); font-size: calc(0.875rem * var(--wheel)); line-height: 1.2; }
+.hub-acts { display: flex; gap: calc(0.75rem * var(--wheel)); }
+
+.hub-act {
+  display: grid;
+  place-items: center;
+  width: calc(3.5rem * var(--wheel));
+  height: calc(3.5rem * var(--wheel));
+  padding: 0;
+  border: calc(0.1875rem * var(--wheel)) solid rgb(14 17 22 / 0.72);
+  border-radius: 50%;
+  background: rgb(36 41 51 / 0.88);
+  color: var(--fsx-gray-200);
+  cursor: pointer;
+}
+
+.hub-act svg { width: 66%; height: 66%; }
+.hub-act:hover { border-color: var(--fsx-white); background: rgb(92 101 118 / 0.94); color: var(--fsx-white); }
+.hub-act:disabled { opacity: 0.4; pointer-events: none; }

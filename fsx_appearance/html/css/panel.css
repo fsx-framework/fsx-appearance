@@ -1,0 +1,179 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* What stands in the column: rows, parents, the face, and the bill. */
+
+.title { margin: 0; font-family: var(--fsx-font-display); font-size: 1.75rem; font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; }
+.hint { margin: 1rem 0 0; color: var(--fsx-color-text-muted); font-size: 0.8125rem; }
+.link { padding: 0.75rem 0; border: 0; background: none; color: var(--fsx-color-text); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+
+.scroll { overflow-y: auto; scrollbar-gutter: stable; }
+.scroll::-webkit-scrollbar { width: 0.375rem; }
+.scroll::-webkit-scrollbar-thumb { border: 0; background: rgb(255 255 255 / 0.22); }
+
+.rows { flex: 1; min-height: 0; padding-right: 0.5rem; }
+.rows h3 { margin: 1.5rem 0 0.5rem; font-family: var(--fsx-font-display); font-size: 1rem; font-weight: 600; }
+
+.card { margin-bottom: 0.5rem; padding: 0.375rem 0.875rem; border-radius: 0.75rem; background: rgb(255 255 255 / 0.045); }
+
+.mini {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.625rem;
+  background: rgb(255 255 255 / 0.07);
+  color: var(--fsx-gray-200);
+  cursor: pointer;
+}
+
+.mini svg { width: 1.1875rem; height: 1.1875rem; }
+.mini:hover { background: rgb(255 255 255 / 0.18); color: var(--fsx-white); }
+
+.search { width: 100%; min-height: 2.5rem; font-family: var(--fsx-font); }
+
+/* ------------------------------------------------------------ steps and colours */
+
+.step { display: flex; align-items: center; gap: 0.25rem; }
+.step button {
+  width: 2.125rem;
+  height: 2.125rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.08);
+  color: var(--fsx-color-text);
+  cursor: pointer;
+}
+.step button:hover { background: rgb(255 255 255 / 0.18); }
+.step output { width: 6.5rem; overflow: hidden; color: var(--fsx-color-text); text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.shades { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(16, 1fr); gap: 0.1875rem; }
+.shades button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 0.25rem; cursor: pointer; }
+/* The frame lies inside: the list would cut one around it. */
+.shades button:hover { box-shadow: inset 0 0 0 0.125rem rgb(255 255 255 / 0.6); }
+.shades button[aria-pressed="true"] { box-shadow: inset 0 0 0 0.1875rem var(--fsx-white), inset 0 0 0 0.3125rem var(--ink); }
+
+/* ------------------------------------------------------------ bodies */
+
+.bodies, .starters { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+
+.body-card {
+  min-height: 5rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: rgb(255 255 255 / 0.07);
+  color: var(--fsx-color-text);
+  font-family: var(--fsx-font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.body-card:hover { background: rgb(255 255 255 / 0.14); }
+.body-card[aria-pressed="true"] { background: var(--fsx-white); color: var(--ink); }
+
+/* ------------------------------------------------------------ parents */
+
+.family { margin-bottom: 1.25rem; }
+.family-name { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; color: var(--fsx-color-text-muted); font-size: 0.875rem; }
+.family-name b { color: var(--fsx-white); font-family: var(--fsx-font-display); font-size: 1.375rem; font-weight: 600; }
+
+/* Five whole faces are in view. The padding has room for the frame of the
+ * chosen one. */
+.faces {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 4 * 0.375rem) / 5);
+  gap: 0.375rem;
+  overflow-x: auto;
+  padding: 0.1875rem 0.1875rem 0.5rem;
+  scroll-padding: 0 0.1875rem;
+  scroll-snap-type: x mandatory;
+}
+.faces::-webkit-scrollbar { height: 0.25rem; }
+.faces::-webkit-scrollbar-thumb { border: 0; background: rgb(255 255 255 / 0.22); }
+
+.portrait {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  scroll-snap-align: start;
+  border: 0;
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.04));
+  color: var(--fsx-gray-300);
+  cursor: pointer;
+}
+
+.portrait img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.portrait i { font-family: var(--fsx-font-display); font-size: 1.75rem; font-style: normal; font-weight: 600; }
+.portrait:hover { background: rgb(255 255 255 / 0.2); }
+.portrait[aria-pressed="true"] { background: var(--fsx-white); color: var(--ink); box-shadow: 0 0 0 0.1875rem var(--fsx-white); }
+
+/* ------------------------------------------------------------ the face */
+
+.pads { display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem 0.625rem; margin-bottom: 0.75rem; }
+.pad-name { display: flex; justify-content: space-between; margin-bottom: 0.375rem; font-size: 0.875rem; }
+.pad-name output { color: var(--fsx-color-text-muted); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+
+.pad-field {
+  position: relative;
+  height: 6.5rem;
+  border-radius: 0.75rem;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 0.5px), rgb(255 255 255 / 0.14) 0, rgb(255 255 255 / 0.14) calc(50% + 0.5px), transparent 0),
+    linear-gradient(0deg, transparent calc(50% - 0.5px), rgb(255 255 255 / 0.14) 0, rgb(255 255 255 / 0.14) calc(50% + 0.5px), transparent 0),
+    rgb(255 255 255 / 0.06);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.pad-field:hover { background-color: rgb(255 255 255 / 0.1); }
+.pad-field:focus-visible { outline: 0.125rem solid var(--fsx-white); outline-offset: 0.125rem; }
+.pad-dot { position: absolute; top: calc(50% - 0.5rem); left: calc(50% - 0.5rem); width: 1rem; height: 1rem; border-radius: 50%; background: var(--fsx-color-accent); box-shadow: 0 0 0 0.1875rem var(--fsx-white); pointer-events: none; }
+.pad-end { position: absolute; color: var(--fsx-gray-300); font-size: 0.6875rem; pointer-events: none; }
+.pad-l { top: 50%; left: 0.5rem; transform: translateY(0.1875rem); }
+.pad-r { top: 50%; right: 0.5rem; transform: translateY(0.1875rem); }
+.pad-t { top: 0.3125rem; left: calc(50% + 0.375rem); }
+.pad-b { bottom: 0.3125rem; left: calc(50% + 0.375rem); }
+
+/* ------------------------------------------------------------ the bill and the buttons */
+
+.foot { padding-top: 1.25rem; }
+.bill { display: flex; align-items: baseline; gap: 0.75rem; margin: 0 0 0.875rem; }
+.bill[hidden] { display: none; }
+.bill output { font-family: var(--fsx-font-display); font-size: 2.25rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.bill span { color: var(--fsx-color-text-muted); }
+
+.actions { display: flex; gap: 0.625rem; }
+.question .actions { margin-top: 1.5rem; }
+
+.act {
+  min-height: 3rem;
+  padding: 0 1.375rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: rgb(255 255 255 / 0.1);
+  color: var(--fsx-color-text);
+  font-family: var(--fsx-font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--quick) var(--fsx-ease-out);
+}
+
+.act:hover { background: rgb(255 255 255 / 0.18); }
+.act:active { transform: scale(0.98); }
+.act-main { flex: 1; background: var(--fsx-color-accent); color: var(--fsx-color-on-accent); }
+.act-main:hover { background: var(--fsx-color-accent-hover); }
+.act:disabled, .busy .act { opacity: 0.4; pointer-events: none; }
+.act-icon { padding: 0 0.875rem; }
+.act svg { width: 1.25rem; height: 1.25rem; }
+.act-wide { display: flex; align-items: center; justify-content: center; gap: 0.625rem; width: 100%; margin-bottom: 0.75rem; }
+
+.say { min-height: 1.375rem; margin: 0.75rem 0 0; font-size: 0.9375rem; opacity: 0; transition: opacity var(--quick) linear; }
+.say.shown { opacity: 1; }
+.say.wrong { color: #ff8f9c; }
