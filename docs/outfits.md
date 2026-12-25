@@ -28,6 +28,8 @@ lockers = {
 | `group` | The ID of a job or a gang in the core |
 | `boss` | From this grade on, members can add and delete outfits there. Leave it out for nobody |
 | `label` | The line beside the key E |
+| `radius` | How far the room reaches, in metres. 3 without one |
+| `marker` | `false` hides the marker |
 
 Its outfits:
 
