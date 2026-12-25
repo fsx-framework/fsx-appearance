@@ -4,6 +4,7 @@
 import { post } from 'fsx-lib/lib/nui.js';
 import { whenReleased } from '../lib/hold.js';
 import { complete, codeOf, codeProblem, decode, EVERYONE, EYES, get, headOf, LINES, next, overlaysOf, PADS, PARENTS, put, surprise, withCode } from '../lib/look.js';
+import { patient } from '../lib/patient.js';
 import { problemOf, T } from '../lib/texts.js';
 import { heading, iconButton, pad, picks, shades, slider, steps, toggle } from './controls.js';
 import { makeGrid, priceTag } from './grid.js';
@@ -95,8 +96,7 @@ function faces(kind, path) {
     const img = part('img');
     img.alt = '';
     img.loading = 'lazy';
-    img.src = `https://nui-img/char_creator_portraits/${p.picture}`;
-    img.addEventListener('error', () => img.replaceWith(part('i', '', p.label[0])));
+    patient(img, `https://nui-img/char_creator_portraits/${p.picture}`, () => img.replaceWith(part('i', '', p.label[0])));
     node.append(img);
     node.dataset.value = String(p.value);
     node.setAttribute('aria-label', p.label);

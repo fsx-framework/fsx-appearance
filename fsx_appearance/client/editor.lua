@@ -140,11 +140,13 @@ function Editor.open(data, options)
     local saved = data.look and Look.clean(data.look, Marks.known)
     local model = saved and saved.model or begin(data, options.model or worn and Pieces.body(worn.model) and worn.model or Pieces.male)
     opening = data
+    RequestStreamedTextureDict(PORTRAITS, false) -- now: the game reads it while the body loads
     ped = Dress.become(model, function() return opening == data end)
     local mine = opening == data
     if mine then opening = nil end
     local look = mine and ped and (saved or fresh(ped, model, data.starters))
     if not look then
+        if not opening then SetStreamedTextureDictAsNoLongerNeeded(PORTRAITS) end
         TriggerServerEvent(EVENT .. 'close', data.visit)
         return false
     end
@@ -161,7 +163,6 @@ function Editor.open(data, options)
     out.outfits, out.uniforms, out.starters = outfits(data.outfits), outfits(data.uniforms), starters(data.starters, look.model)
     out.share, out.groomed = Config.outfits.share, Config.outfits.hair
     out.bodies, out.peds = data.bodies, data.peds == 'all' and Dress.peds() or data.peds
-    RequestStreamedTextureDict(PORTRAITS, false)
     Page.show('open', out)
     Load.bright()
     TriggerEvent(EVENT .. 'opened', data.kind)

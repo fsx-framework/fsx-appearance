@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The faces of the parents show as soon as the game has loaded them.
+
 ## 0.1.0
 
 First version. Needs FSX Core 1.0 and fsx_lib 0.1.0 or newer.
