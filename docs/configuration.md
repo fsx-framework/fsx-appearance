@@ -6,6 +6,7 @@
 - [Colours](#colours)
 - [Texts and languages](#texts-and-languages)
 - [config.lua](#configlua)
+- [What the core decides](#what-the-core-decides)
 
 ## Change a setting
 
@@ -147,3 +148,13 @@ These are not in `settings.cfg`. An update replaces the file, so note your chang
 | `settleMs` | 500 to 8000 | Waits, in milliseconds, before asking the core again how a change ended |
 | `limits.model` | 8000 | The longest wait for a model, in milliseconds |
 | `fadeMs` | 350 | How long a fade takes |
+
+## What the core decides
+
+Prices, shops and clothes are all set in this package. It uses these names and numbers from `fsx.toml`:
+
+| What | In `fsx.toml` | In [`config.lua`](#configlua) |
+|---|---|---|
+| Accounts that pay | `[economy.accounts.<kind>]` | `money.accounts` |
+| Decimals of the money | `minor_digits` of `[economy]` | `money.digits` must be the same |
+| Jobs, gangs and their grades | `[groups.<id>]` | `groups` of shops, lockers, uniforms and rules |
