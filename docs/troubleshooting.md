@@ -54,7 +54,7 @@ Look at the server console first. Lines of the package start with `[fsx_appearan
 
 | Problem | What to do |
 |---|---|
-| No pictures show | Restart the package after you made them. Check `pictures.enabled` |
+| The shops show numbers | [Download the pictures](pictures.md#download-the-pictures) or make them, then restart the package. Check `pictures.enabled` |
 | "cannot write" in the console | The server may not write into the folder of the package |
 | Pictures are empty | Start the command again with the [piece](pictures.md#make-the-pictures). The computer was too slow to load the clothes |
 

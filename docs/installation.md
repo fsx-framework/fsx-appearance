@@ -28,6 +28,8 @@ resource_policy = "resources.approved.toml"
 
 1. Copy the `fsx_appearance` folder into your server's `resources`. Keep the folder name.
 
+   For pictures in the shops, also copy the [pictures](pictures.md#download-the-pictures) into it. They are a second download.
+
 2. Add it to `server.cfg`, after the core and the library:
 
    ```cfg

@@ -10,7 +10,7 @@ First version. Needs FSX Core 1.0 and fsx_lib 0.1.0 or newer.
 - **Clothing wheel:** take clothes off and put them on again, or wear them another way, with a key or commands.
 - **Work clothes:** outfits for groups and grades. Leaders add and delete them in the game.
 - **Rules:** clothes, shops and other bodies for groups, permissions or single characters.
-- **Pictures:** a command that makes pictures of all clothes.
+- **Pictures:** a second download with pictures of all clothes, and a command that makes them.
 - **For owners:** places, prices and rules in `config.lua`, settings in `settings.cfg`, `/pedmenu` for staff.
 - **For players:** side, size, colour, camera motion and sounds.
 - **Scripting:** open the editor, read and set looks, require clothes.

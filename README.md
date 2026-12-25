@@ -31,7 +31,7 @@ How characters look in FSX. One editor for new characters, clothing shops, barbe
 | **Clothing wheel** | Hold a key to take a mask, a hat or a jacket off and put it on again, open a jacket or turn a cap round. Also with commands such as `/mask` |
 | **Work clothes** | Outfits for each group and grade. Leaders add them in the game |
 | **Rules** | Clothes for some groups, players or shops only |
-| **Pictures** | Make pictures of all clothes in the game with one command |
+| **Pictures** | Pictures of all clothes as a [second download](docs/pictures.md#download-the-pictures), and a command that makes them for your clothing packs |
 | **Screen** | Side, size, colour and camera, for the server and for each player |
 | **Languages** | English, German, Spanish, French, and any you add |
 | **Scripts** | Open the editor, read and set looks, require clothes for a job |
@@ -46,7 +46,7 @@ How characters look in FSX. One editor for new characters, clothing shops, barbe
 
 ## Quick start
 
-1. Copy the `fsx_appearance` folder into `resources`. Keep its name.
+1. Copy the `fsx_appearance` folder into `resources`. Keep its name. For pictures in the shops, add the [pictures](docs/pictures.md#download-the-pictures).
 2. Add it to `server.cfg`, after the core and the library:
 
    ```cfg
@@ -74,7 +74,7 @@ How characters look in FSX. One editor for new characters, clothing shops, barbe
 | [Clothes](docs/clothes.md) | Rules, sets, arms, clothing packs, other bodies |
 | [Clothing wheel](docs/wheel.md) | Take clothes off and put them on, commands, what owners can change |
 | [Outfits](docs/outfits.md) | Saved outfits, work clothes, outfits of new characters |
-| [Pictures](docs/pictures.md) | Make and show pictures of the clothes |
+| [Pictures](docs/pictures.md) | Download, make and show pictures of the clothes |
 | [Scripting](docs/scripting.md) | Functions and events for your own scripts |
 | [Troubleshooting](docs/troubleshooting.md) | Problems and what to do |
 
