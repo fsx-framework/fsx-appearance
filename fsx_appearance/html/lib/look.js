@@ -200,11 +200,17 @@ export function decode(text) {
 
 const isObject = (v) => v !== null && typeof v === 'object';
 
+// Clothes and accessories a body can go without. A look that does not name
+// one of them does not wear it.
+const NO_CLOTHES = Object.freeze(Object.fromEntries([1, 5, 7, 9, 10].map((id) => [id, [0, 0]])));
+const NO_PROPS = Object.freeze(Object.fromEntries([0, 1, 2, 6, 7].map((id) => [id, [-1, 0]])));
+
 /** `look` with what a code holds, or null when it does not fit its body. */
 export function withCode(look, { kind, data }) {
   if (kind === 'clothes') {
     if (data.model !== look.model || !isObject(data.clothes) || !isObject(data.props)) return null;
-    return { ...look, clothes: { ...look.clothes, ...data.clothes }, props: { ...look.props, ...data.props } };
+    const none = look.parents ? NO_CLOTHES : {};
+    return { ...look, clothes: { ...look.clothes, ...none, ...data.clothes }, props: { ...NO_PROPS, ...data.props } };
   }
   if (!look.parents || !isObject(data.parents) || !Array.isArray(data.face)) return null;
   return complete({ ...look, ...Object.fromEntries(FACE.filter((k) => data[k] !== undefined).map((k) => [k, data[k]])) });

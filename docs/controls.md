@@ -61,7 +61,7 @@ Back or Escape leaves. Your old look comes back.
 
 ## Codes
 
-The two buttons beside the dice copy and paste a code. In the tabs of the person it holds the face and the hair, in Clothes and Outfits it holds the clothes. A face fits every male and female character. Clothes fit only the body they were copied from: those of a male character cannot be worn by a female one.
+The two buttons beside the dice copy and paste a code. In the tabs of the person it holds the face and the hair, in Clothes and Outfits it holds the whole outfit: all clothes, with mask, bag and vest, and all accessories. What its owner does not wear comes off. A face fits every male and female character. Clothes fit only the body they were copied from: those of a male character cannot be worn by a female one.
 
 ## Commands
 
